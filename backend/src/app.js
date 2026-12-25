@@ -1,3 +1,4 @@
+import { readings } from "./readings.js";
 import cookies from "cookie-parser";
 import { auth, protect } from "./auth.js";
 import express from "express";
@@ -34,6 +35,7 @@ app.use("/api", cookies(), (req, res, next) => {
 });
 app.use("/api/auth", auth);
 app.use("/api", protect);
+app.use("/api/readings", readings);
 app.use(() => fail(404, "Not found."));
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
