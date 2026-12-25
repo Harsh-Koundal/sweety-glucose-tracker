@@ -150,3 +150,20 @@ test.each([
     count,
   }),
 );
+test.each(["readings", "reports/daily"])("reject anonymous %s", (route) =>
+  request(app)
+    .get("/api/" + route)
+    .expect(401),
+);
+test("range and invalid id", async () => {
+  await a.get(url + "/bad").expect(400);
+  await a
+    .get(url)
+    .query({ startDate: "2024-03-01", endDate: base.date })
+    .expect(400);
+  const r = await a
+    .get(url)
+    .query({ startDate: base.date, endDate: base.date })
+    .expect(200);
+  expect(r.body.data).toHaveLength(3);
+});
