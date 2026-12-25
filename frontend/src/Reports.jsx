@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+const Trend = lazy(() => import("./Trend"));
 import { useState } from "react";
 import { format, useData, slots } from "./data";
 const types = {
@@ -42,6 +44,11 @@ export function Summary({ data }) {
               </article>
             ))}
           </div>
+          {readings?.length > 0 && (
+            <Suspense fallback="Loading chart…">
+              <Trend readings={readings} daily={type === "daily"} />
+            </Suspense>
+          )}
           {type === "daily" && (
             <section className="stack panel">
               <h2>Daily readings</h2>

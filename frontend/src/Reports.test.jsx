@@ -12,3 +12,8 @@ test("empty and one decimal", () => {
   );
   expect(view.getByText("90.0")).toBeTruthy();
 });
+import { points } from "./Trend";
+test("chart preserves observed points", () =>
+  expect(points([{ slot: "AFTER_DINNER", value: 112 }], true)).toEqual([
+    { label: "After dinner", value: 112 },
+  ]));
