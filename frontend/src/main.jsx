@@ -117,6 +117,7 @@ function App() {
   async function logout() {
     try {
       await api.post("/auth/logout");
+toast.dismiss();
       setUser(null);
     } catch (e) {
       toast.error(message(e));
