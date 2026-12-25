@@ -1,6 +1,6 @@
 # Sweety – Blood Glucose Tracker
 
-Sweety is a personal glucose diary for recording up to four readings per day. It supports registration, login, editing, deletion with confirmation, paginated history, date selection, daily summaries, month-to-date summaries and previous-month reports. Interactive charts show observed readings in order. Sweety does not provide medical advice.
+Sweety is a personal glucose diary for recording up to four readings per day. It supports registration, login, editing, deletion with confirmation, paginated history, date selection, daily summaries, month-to-date summaries and previous-month reports. Interactive charts show observed readings in order. Daily bars compare recorded values across time slots. Monthly and month-to-date bars show each slot’s mean rounded to one decimal place, excluding missing readings. Bars start at zero and scale to the largest displayed value. Select a calendar day to see its readings. Each dot represents one entry. Sweety does not provide medical advice.
 
 ## Run with Docker
 

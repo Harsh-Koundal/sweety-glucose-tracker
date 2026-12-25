@@ -219,3 +219,22 @@ progress {
     width: 100%;
   }
 }
+.reading-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 22px;
+}
+.calendar-day {
+  flex-direction: column;
+  gap: 3px;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.calendar-day[aria-pressed="false"] {
+  color: #075e56;
+  background: #e9f5f2;
+}
+.calendar-day:focus-visible {
+  outline: 2px solid #153837;
+  outline-offset: 1px;
+}

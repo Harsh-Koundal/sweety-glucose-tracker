@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
 const Trend = lazy(() => import("./Trend"));
 import { useState } from "react";
-import { format, useData, slots } from "./data";
+import ReadingCharts from "./ReadingCharts";
+import { format, useData } from "./data";
 const types = {
   daily: "Daily",
   "month-to-date": "Month to date",
@@ -49,17 +50,7 @@ export function Summary({ data }) {
               <Trend readings={readings} daily={type === "daily"} />
             </Suspense>
           )}
-          {type === "daily" && (
-            <section className="stack panel">
-              <h2>Daily readings</h2>
-              {readings.map((r) => (
-                <div className="row line" key={r.slot}>
-                  {slots[r.slot]}
-                  <b>{r.value} mg/dL</b>
-                </div>
-              ))}
-            </section>
-          )}
+          {readings?.length > 0 && <ReadingCharts data={data} />}
         </>
       )}
     </>
