@@ -1,3 +1,4 @@
+import Reports from "./Reports";
 import Dashboard from "./Dashboard";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, createContext, useContext } from "react";
@@ -135,6 +136,7 @@ function App() {
           {user && (
             <>
               <NavLink to="/">Dashboard</NavLink>
+              <NavLink to="/reports">Reports</NavLink>
               <button className="quiet" onClick={logout}>
                 <LogOut /> Log out
               </button>
@@ -149,6 +151,10 @@ function App() {
           <Routes>
             {user ? (
               <>
+                <Route
+                  path="/reports"
+                  element={<Reports today={user.today} />}
+                />
                 <Route path="/" element={<Dashboard user={user} />} />
                 <Route path="*" element={<Navigate replace to="/" />} />
               </>
