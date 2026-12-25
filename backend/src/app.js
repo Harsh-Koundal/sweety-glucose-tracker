@@ -1,3 +1,4 @@
+import { report } from "./reports.js";
 import { readings } from "./readings.js";
 import cookies from "cookie-parser";
 import { auth, protect } from "./auth.js";
@@ -35,6 +36,7 @@ app.use("/api", cookies(), (req, res, next) => {
 });
 app.use("/api/auth", auth);
 app.use("/api", protect);
+app.get("/api/reports/:type", report);
 app.use("/api/readings", readings);
 app.use(() => fail(404, "Not found."));
 app.use((error, req, res, next) => {

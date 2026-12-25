@@ -105,3 +105,48 @@ test("update and delete", async () => {
   await a.delete(path).expect(204);
   await a.get(path).expect(404);
 });
+const report = async (type, day, agent = a) =>
+  (
+    await agent
+      .get("/api/reports/" + type)
+      .query({ date: day })
+      .expect(200)
+  ).body.data;
+test("daily rounding", async () => {
+  const r = await report("daily", base.date);
+  expect(r).toMatchObject({
+    highest: 600,
+    lowest: 40,
+    average: 261.3,
+    count: 3,
+  });
+  expect(r.readings.map((row) => row.value)).toEqual([40, 144, 600]);
+});
+test("empty and isolated", async () =>
+  expect(await report("daily", base.date, b)).toMatchObject({
+    highest: null,
+    lowest: null,
+    average: null,
+    count: 0,
+    readings: [],
+  }));
+test("month to date excludes later dates", async () => {
+  await add({ date: "2024-02-01" });
+  expect(await report("month-to-date", "2024-02-15")).toMatchObject({
+    startDate: "2024-02-01",
+    endDate: "2024-02-15",
+    count: 1,
+    average: 145,
+  });
+});
+test.each([
+  ["2024-03-05", "2024-02-01", "2024-02-29", 4],
+  ["2023-03-02", "2023-02-01", "2023-02-28", 0],
+  ["2024-01-30", "2023-12-01", "2023-12-31", 0],
+])("previous month %s", async (day, startDate, endDate, count) =>
+  expect(await report("monthly", day)).toMatchObject({
+    startDate,
+    endDate,
+    count,
+  }),
+);
