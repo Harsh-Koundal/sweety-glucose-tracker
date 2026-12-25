@@ -1,3 +1,4 @@
+import { cached, cacheKey } from "./cache.js";
 import { z } from "zod";
 import { db, send, fail } from "./core.js";
 import { date, iso, present } from "./readings.js";
@@ -22,30 +23,33 @@ export async function report(req, res) {
     userId: req.user.id,
     date: { gte: new Date(startDate), lte: new Date(endDate) },
   };
-  const [stats, rows] = await db.$transaction(
-    [
-      db.glucoseReading.aggregate({
-        where,
-        _min: { value: true },
-        _max: { value: true },
-        _avg: { value: true },
-        _count: true,
-      }),
-      db.glucoseReading.findMany({
-        where,
-        orderBy: [{ date: "asc" }, { slot: "asc" }],
-      }),
-    ],
-    { isolationLevel: "RepeatableRead" },
-  );
-  send(res, {
-    type,
-    startDate,
-    endDate,
-    count: stats._count,
-    highest: stats._max.value,
-    lowest: stats._min.value,
-    average: stats._count ? Math.round(stats._avg.value * 10) / 10 : null,
-    readings: rows.map(present),
+  const result = await cached(cacheKey(req.user, type, day), async () => {
+    const [stats, rows] = await db.$transaction(
+      [
+        db.glucoseReading.aggregate({
+          where,
+          _min: { value: true },
+          _max: { value: true },
+          _avg: { value: true },
+          _count: true,
+        }),
+        db.glucoseReading.findMany({
+          where,
+          orderBy: [{ date: "asc" }, { slot: "asc" }],
+        }),
+      ],
+      { isolationLevel: "RepeatableRead" },
+    );
+    return {
+      type,
+      startDate,
+      endDate,
+      count: stats._count,
+      highest: stats._max.value,
+      lowest: stats._min.value,
+      average: stats._count ? Math.round(stats._avg.value * 10) / 10 : null,
+      readings: rows.map(present),
+    };
   });
+  send(res, result);
 }

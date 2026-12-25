@@ -70,10 +70,18 @@ export async function protect(req, res, next) {
   } catch {
     fail(401, "Please sign in.");
   }
-  req.user = await db.user.findUnique({ where: { id }, select: profile });
+  req.user = await db.user.findUnique({
+    where: { id },
+    select: { ...profile, reportVersion: true },
+  });
   if (!req.user) fail(401, "Please sign in.");
   next();
 }
 auth.get("/me", protect, (req, res) =>
-  send(res, { ...req.user, today: today() }),
+  send(res, {
+    id: req.user.id,
+    email: req.user.email,
+    name: req.user.name,
+    today: today(),
+  }),
 );

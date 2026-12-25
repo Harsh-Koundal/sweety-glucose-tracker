@@ -181,3 +181,33 @@ test("pagination", async () => {
   await a.get(url + "?limit=101").expect(400);
   await a.get(url + "?page=0").expect(400);
 });
+import { cache, cacheKey } from "../src/cache.js";
+afterAll(() => {
+  cache?.disconnect();
+});
+test("cache keys separate accounts and versions", () => {
+  const key = (id, reportVersion) =>
+    cacheKey({ id, reportVersion }, "daily", base.date);
+  expect(new Set([key("a", 1), key("a", 2), key("b", 1)]).size).toBe(3);
+});
+test("mutations invalidate isolated reports", async () => {
+  const day = "2023-11-05";
+  const daily = () => report("daily", day);
+  expect((await daily()).count).toBe(0);
+  const r = await add({ date: day });
+  const target = url + "/" + r.body.data.id;
+  expect((await daily()).average).toBe(145);
+  if (cache) {
+    const user = await db.user.findUnique({
+      where: { email: credentials.email },
+    });
+    expect(
+      JSON.parse(await cache.get(cacheKey(user, "daily", day))).average,
+    ).toBe(145);
+  }
+  expect((await report("daily", day, b)).count).toBe(0);
+  await a.patch(target).send({ value: 112 }).expect(200);
+  expect((await daily()).average).toBe(112);
+  await a.delete(target).expect(204);
+  expect((await daily()).count).toBe(0);
+});

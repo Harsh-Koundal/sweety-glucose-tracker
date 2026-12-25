@@ -4,6 +4,10 @@ import { PrismaClient } from "@prisma/client";
 export const env = z
   .object({
     DATABASE_URL: z.url().regex(/^postgres(ql)?:/),
+    REDIS_URL: z
+      .url()
+      .regex(/^rediss?:/)
+      .optional(),
     JWT_SECRET: z.string().min(32),
     JWT_EXPIRES_IN: z
       .string()
