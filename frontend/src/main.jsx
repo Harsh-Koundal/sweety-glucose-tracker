@@ -1,3 +1,4 @@
+import Dashboard from "./Dashboard";
 import { createRoot } from "react-dom/client";
 import { useState, useEffect, createContext, useContext } from "react";
 import {
@@ -148,7 +149,7 @@ function App() {
           <Routes>
             {user ? (
               <>
-                <Route path="/" element={<h1>Welcome, {user.name}</h1>} />
+                <Route path="/" element={<Dashboard user={user} />} />
                 <Route path="*" element={<Navigate replace to="/" />} />
               </>
             ) : (

@@ -166,3 +166,56 @@ h3 {
     padding: 24px 0;
   }
 }
+dialog {
+  width: min(420px, 95%);
+  margin: auto;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #08282880;
+}
+.stack {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.row {
+  justify-content: space-between;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 16px;
+}
+article.stack {
+  gap: 10px;
+}
+article p {
+  align-content: center;
+  min-height: 52px;
+}
+strong {
+  font-size: 32px;
+}
+.danger {
+  color: #a02138;
+  background: #fff1f3;
+}
+.line {
+  border-top: 1px solid #deebe8;
+  padding-top: 14px;
+}
+.line span {
+  width: 26%;
+}
+progress {
+  accent-color: #007568;
+}
+@media (max-width: 600px) {
+  .line span {
+    width: 46%;
+  }
+  .row label {
+    width: 100%;
+  }
+}
