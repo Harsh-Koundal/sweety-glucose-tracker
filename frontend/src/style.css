@@ -1,0 +1,168 @@
+@import "tailwindcss";
+body {
+  background: #f4f9f8;
+  color: #153837;
+  font: 16px/1.5 system-ui;
+}
+header,
+.panel,
+dialog {
+  background: white;
+  border: 1px solid #dce9e6;
+}
+main,
+nav {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+main {
+  padding: 40px 0;
+}
+nav,
+.brand,
+button,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+nav {
+  padding: 16px 0;
+  gap: 22px;
+}
+.brand {
+  margin-right: auto;
+  font-size: 24px;
+  font-weight: 800;
+  color: #007568;
+  line-height: 1.2;
+}
+small,
+footer {
+  display: block;
+  color: #536967;
+  font-size: 14px;
+  font-weight: 400;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+}
+.panel,
+dialog {
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px #14483a07;
+}
+.access {
+  margin: 5vh auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  max-width: 820px;
+  overflow: hidden;
+  padding: 0;
+}
+aside {
+  background: #075e56;
+  color: white;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  padding: 40px;
+}
+.access form {
+  padding: 40px;
+}
+form,
+label {
+  display: grid;
+  gap: 16px;
+}
+label {
+  gap: 6px;
+  font-weight: 600;
+}
+input,
+select {
+  border: 1px solid #b9cecb;
+  padding: 10px;
+  border-radius: 9px;
+  font-weight: 400;
+  min-width: 0;
+  width: 100%;
+}
+button {
+  justify-content: center;
+  background: #007568;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(0.9);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+button svg {
+  width: 19px;
+  height: 20px;
+}
+.quiet {
+  background: #e9f5f2;
+  color: #075e56;
+}
+a {
+  color: #006c60;
+  font-weight: 600;
+}
+a:hover,
+.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.25;
+}
+h1 {
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 24px;
+}
+h3 {
+  font-size: 18px;
+}
+[role="alert"] {
+  color: #ab2537;
+}
+@media (max-width: 700px) {
+  .access {
+    display: block;
+    margin: auto;
+  }
+  .access form {
+    padding: 22px;
+  }
+  aside {
+    display: none;
+  }
+  .brand {
+    width: 100%;
+  }
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  main {
+    padding: 24px 0;
+  }
+}

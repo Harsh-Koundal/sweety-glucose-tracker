@@ -1,3 +1,5 @@
+import cookies from "cookie-parser";
+import { auth, protect } from "./auth.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -21,6 +23,17 @@ app.get("/api/health", async (req, res) => {
   await db.$queryRaw`SELECT 1`;
   send(res, { today: today() });
 });
+app.use("/api", cookies(), (req, res, next) => {
+  if (
+    !["GET", "HEAD"].includes(req.method) &&
+    (req.get("X-Sweety") !== "1" ||
+      (req.get("Origin") && req.get("Origin") !== env.CLIENT_URL))
+  )
+    fail(403, "Request blocked.");
+  next();
+});
+app.use("/api/auth", auth);
+app.use("/api", protect);
 app.use(() => fail(404, "Not found."));
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
@@ -31,16 +44,14 @@ app.use((error, req, res, next) => {
       ? error.status
       : 500;
   if (status === 500) console.error("Request failed", error.name);
-  res
-    .status(status)
-    .json({
-      success: false,
-      message: invalid
-        ? error.issues[0].message
-        : error.type
-          ? "Invalid request body."
-          : status === 500
-            ? "Unexpected server error."
-            : error.message,
-    });
+  res.status(status).json({
+    success: false,
+    message: invalid
+      ? error.issues[0].message
+      : error.type
+        ? "Invalid request body."
+        : status === 500
+          ? "Unexpected server error."
+          : error.message,
+  });
 });
