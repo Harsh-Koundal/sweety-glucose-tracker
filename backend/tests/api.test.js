@@ -167,3 +167,17 @@ test("range and invalid id", async () => {
     .expect(200);
   expect(r.body.data).toHaveLength(3);
 });
+test("pagination", async () => {
+  const r = await a.get(url + "?page=2&limit=2").expect(200);
+  expect(r.body.pagination).toEqual({
+    page: 2,
+    limit: 2,
+    total: 4,
+    totalPages: 2,
+    hasNextPage: false,
+    hasPreviousPage: true,
+  });
+  expect(r.body.data).toHaveLength(2);
+  await a.get(url + "?limit=101").expect(400);
+  await a.get(url + "?page=0").expect(400);
+});

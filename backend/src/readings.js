@@ -96,11 +96,15 @@ readings.delete("/:id", async (req, res) => {
 readings.get("/", async (req, res) => {
   const {
     date: day,
+    page,
+    limit,
     startDate,
     endDate,
   } = z
     .strictObject({
       date: date.optional(),
+      page: z.coerce.number().int().min(1).max(1000000).default(1),
+      limit: z.coerce.number().int().min(1).max(100).default(20),
       startDate: date.optional(),
       endDate: date.optional(),
     })
@@ -116,10 +120,29 @@ readings.get("/", async (req, res) => {
           lte: endDate && new Date(endDate),
         },
   };
-  const rows = await db.glucoseReading.findMany({
-    where,
-    take: 100,
-    orderBy: [{ date: "desc" }, { slot: "asc" }],
+  const [total, rows] = await db.$transaction(
+    [
+      db.glucoseReading.count({ where }),
+      db.glucoseReading.findMany({
+        where,
+        take: limit,
+        skip: (page - 1) * limit,
+        orderBy: [{ date: "desc" }, { slot: "asc" }],
+      }),
+    ],
+    { isolationLevel: "RepeatableRead" },
+  );
+  const totalPages = Math.ceil(total / limit);
+  res.json({
+    success: true,
+    data: rows.map(present),
+    pagination: {
+      page,
+      limit,
+      total,
+      totalPages,
+      hasNextPage: page < totalPages,
+      hasPreviousPage: page > 1,
+    },
   });
-  send(res, rows.map(present));
 });

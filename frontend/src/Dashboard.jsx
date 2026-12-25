@@ -121,10 +121,12 @@ export default function Dashboard({ user }) {
     version,
   );
   const count = (date === user.today ? day : current).data?.length;
-  const history = useData("/readings", version);
+  const [page, setPage] = useState(1);
+  const history = useData("/readings?limit=8&page=" + page, version);
   function saved(d) {
     select(d);
     edit(null);
+    setPage(1);
     refresh((v) => v + 1);
   }
   async function remove(r) {
@@ -232,7 +234,7 @@ export default function Dashboard({ user }) {
           (!history.data
             ? "Loading…"
             : history.data.length
-              ? history.data.slice(0, 8).map((r) => (
+              ? history.data.map((r) => (
                   <div className="line row" key={r.id}>
                     <span>{format(r.date)}</span>
                     <span>{slots[r.slot]}</span>
@@ -243,6 +245,23 @@ export default function Dashboard({ user }) {
                   </div>
                 ))
               : "Your readings will appear here.")}
+        {history.pagination?.totalPages > 1 && (
+          <div className="row">
+            <button
+              disabled={!history.pagination.hasPreviousPage}
+              onClick={() => setPage(page - 1)}
+            >
+              Previous
+            </button>
+            Page {page} of {history.pagination.totalPages}
+            <button
+              disabled={!history.pagination.hasNextPage}
+              onClick={() => setPage(page + 1)}
+            >
+              Next
+            </button>
+          </div>
+        )}
       </section>
       {item && (
         <Editor
